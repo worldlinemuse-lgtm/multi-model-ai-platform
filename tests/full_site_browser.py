@@ -514,7 +514,7 @@ def check_old_state_restore(p):
     p.wait_for_function("document.querySelector('#toast').textContent.includes('Workspace restored and saved.')",timeout=10000)
     restored=p.evaluate("""async () => {
         const db = await new Promise((resolve, reject) => {
-            const r = indexedDB.open('mm-studio-lab-b03', 1);
+            const r = indexedDB.open('mm-studio-b03', 1);
             r.onsuccess = () => resolve(r.result);
             r.onerror = () => reject(r.error);
         });
@@ -530,7 +530,7 @@ def check_old_state_restore(p):
     verify(restored == [], 'Restored pre-datasets backup did not carry datasets as []: ' + str(restored))
     seeded=p.evaluate("""async () => {
         const open = () => new Promise((resolve, reject) => {
-            const r = indexedDB.open('mm-studio-lab-b03', 1);
+            const r = indexedDB.open('mm-studio-b03', 1);
             r.onsuccess = () => resolve(r.result);
             r.onerror = () => reject(r.error);
         });
@@ -559,7 +559,7 @@ def check_old_state_restore(p):
     p.wait_for_function("document.querySelector('#save-indicator').textContent === 'Saved on this device'",timeout=10000)
     loaded=p.evaluate("""async () => {
         const db = await new Promise((resolve, reject) => {
-            const r = indexedDB.open('mm-studio-lab-b03', 1);
+            const r = indexedDB.open('mm-studio-b03', 1);
             r.onsuccess = () => resolve(r.result);
             r.onerror = () => reject(r.error);
         });
